@@ -1,0 +1,23 @@
+{
+  "name": "Cocos Text Studio",
+  "platform": "web-mobile",
+  "buildPath": "project://build",
+  "outputName": "web-mobile",
+  "debug": false,
+  "sourceMaps": false,
+  "md5Cache": false,
+  "startScene": "daa83d78-0d00-42d2-b0a4-ebf106b83d8a",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Example.scene",
+      "uuid": "daa83d78-0d00-42d2-b0a4-ebf106b83d8a"
+    }
+  ],
+  "packages": {
+    "web-mobile": {
+      "orientation": "auto",
+      "embedWebDebugger": false,
+      "useWebGPU": false
+    }
+  }
+}

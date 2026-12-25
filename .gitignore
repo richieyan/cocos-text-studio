@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+dist/
+**/__pycache__/
+example/.creator/
+example/.vscode/
+example/library/
+example/local/
+example/temp/
+example/profiles/
+example/build/
+*.log
+.env

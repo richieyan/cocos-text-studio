@@ -1,0 +1,93 @@
+{
+  "__version__": "1.0.11",
+  "modules": {
+    "configs": {
+      "defaultConfig": {
+        "name": "Text Studio",
+        "cache": {
+          "base": {
+            "_value": true
+          },
+          "gfx-webgl": {
+            "_value": true
+          },
+          "gfx-webgl2": {
+            "_value": true
+          },
+          "2d": {
+            "_value": true
+          },
+          "ui": {
+            "_value": true
+          },
+          "tween": {
+            "_value": true
+          },
+          "custom-pipeline": {
+            "_value": true
+          },
+          "animation": {
+            "_value": false
+          },
+          "3d": {
+            "_value": false
+          },
+          "audio": {
+            "_value": false
+          },
+          "profiler": {
+            "_value": false
+          },
+          "physics": {
+            "_value": false
+          },
+          "physics-2d": {
+            "_value": false
+          },
+          "spine": {
+            "_value": false
+          },
+          "tiled-map": {
+            "_value": false
+          },
+          "webview": {
+            "_value": false
+          },
+          "video": {
+            "_value": false
+          },
+          "particle-2d": {
+            "_value": false
+          },
+          "graphics": {
+            "_value": false
+          },
+          "mask": {
+            "_value": false
+          },
+          "rich-text": {
+            "_value": false
+          },
+          "render-pipeline": {
+            "_option": "custom-pipeline"
+          }
+        },
+        "includeModules": [
+          "base",
+          "gfx-webgl",
+          "gfx-webgl2",
+          "2d",
+          "ui",
+          "tween",
+          "custom-pipeline"
+        ],
+        "noDeprecatedFeatures": {
+          "value": false,
+          "version": ""
+        },
+        "flags": {}
+      }
+    },
+    "globalConfigKey": "defaultConfig"
+  }
+}
