@@ -1,0 +1,30 @@
+{
+  "config": {
+    "text": "完美通关！",
+    "family": "system-ui, sans-serif",
+    "motion": "pop",
+    "fontSize": 140,
+    "spacing": 5,
+    "angle": 12,
+    "radius": 0,
+    "maxWidth": 760,
+    "maxHeight": 340,
+    "tilt": 0.55,
+    "weight": 700,
+    "outline": 0.064,
+    "depth": 0.082,
+    "duration": 0.24,
+    "stagger": 0.022,
+    "topColor": "#fffee1",
+    "bottomColor": "#ffcd3f",
+    "outlineColor": "#ad490f",
+    "shadowColor": "#592047"
+  },
+  "glyphs": {
+    "4": {
+      "rotation": -7,
+      "scale": 1.1,
+      "y": 6
+    }
+  }
+}

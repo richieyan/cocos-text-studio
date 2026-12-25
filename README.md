@@ -6,6 +6,18 @@ A visual editor for single-line game titles. Design a curved headline in the bro
 
 ![Cocos Text Studio 编辑器界面](docs/studio.png)
 
+## 从这里开始
+
+| 你想做什么 | 入口 |
+| --- | --- |
+| 做第一张弧形标题图 | [图文教程 · 完美通关！](docs/guide.md) · [可导入的 JSON](docs/perfect.json) |
+| 在游戏里实时换文字、播放动画 | [Creator 接入指南](docs/cocos.md) · [英文组件手册](COMPONENT.md) |
+| 查参数单位、索引和时长 | [配置速查](docs/guide.md#参数速查) |
+| 排查预览、字体或导出问题 | [常见问题](docs/faq.md) |
+| 构建和发布静态网页 | [开发与部署](docs/development.md) |
+
+**只需要一张图片**时，启动轻量版，选预设并修改文字，然后点「导出 → 透明图像」。同时保留一份 JSON，方便以后改稿。需要动态换字时，选择「下载组件」和「导出 → 参数代码」，将两份文件一起交给开发者。
+
 ## 本地运行
 
 使用 Node.js 20 或更高版本和 npm。默认网页不需要安装 Creator。
@@ -19,12 +31,14 @@ npm start
 
 ### 带引擎对照的完整版本
 
-安装 Cocos Creator 3.8.8。macOS 默认使用标准安装路径，其他环境可将 COCOS_CREATOR 指向 Creator 可执行文件。构建脚本在临时目录导出独立 Web Mobile 工程。
+先在仓库根目录执行一次 `npm ci`。如果轻量版正在运行，按 Ctrl+C 停止它，避免占用同一个端口。安装 Cocos Creator 3.8.8。macOS 默认使用标准安装路径，其他环境可将 COCOS_CREATOR 指向 Creator 可执行文件。构建脚本在临时目录导出独立 Web Mobile 工程。
 
 ```sh
 npm run build:full
 npm run preview
 ```
+
+再次执行 `npm start` 会重新生成轻量版。保留已有完整版时直接运行 `npm run preview`。
 
 顶部「Cocos 预览」会把同一份标题参数和字体交给嵌入的引擎实例。确认字距、描边和动画时可直接重播。引擎预览使用深色背景。主画布使用 Canvas 2D，字体度量、像素采样和抗锯齿可能随设备变化。
 

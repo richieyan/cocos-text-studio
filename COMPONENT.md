@@ -1,5 +1,16 @@
 # CurvedSingleText
 
+## 快速接入
+
+1. 将 ArcLayout.ts、GlyphAtlas.ts、CurvedSingleText.ts 放到 Cocos Creator 3.8.8 工程 assets 下的同一目录。启用 2D、UI 和 Tween。
+2. 在工坊选择「导出 → 参数代码」，将得到的 title.ts 放入同一目录。组件包不含字体。请先注册所需字体，或改用系统字体。
+3. 把下方 showTitle 函数放在同目录的脚本中，在场景启动后传入 Canvas 下的 UI_2D 空节点。组件会以节点为视觉中心排版并播放入场动画。
+4. 只需要静态标题时，将 play() 换成 seek(1)。外部时间轴可调用 seek(已过秒数 / title.seconds)。字体晚于标题注册时调用 refresh(true)。
+
+逐字索引从 0 开始，计入中间空格。只接受可信配置。需要先处理外部 JSON 时，请校验字段类型和范围，再传给组件。
+
+## Quick start
+
 For Cocos Creator 3.8.8 with 2D, UI, Tween and Canvas 2D. Copy the three TypeScript files into the same folder under assets. Attach the component to a UI_2D node under a Canvas. The node origin is the ink centre. Register any custom font first. Use one instance per title.
 
 ```ts
