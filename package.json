@@ -1,0 +1,23 @@
+{
+  "name": "cocos-text-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Visual editor for single-line curved titles, with a standalone Cocos Creator component.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:creator": "node scripts/build-creator.mjs",
+    "build:full": "npm run build:creator && npm run build -- --creator",
+    "start": "npm run build && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "fflate": "0.8.2",
+    "typescript": "5.9.3"
+  }
+}

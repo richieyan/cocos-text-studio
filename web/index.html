@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#17171e" />
+        <title>Cocos Text Studio · 弧形标题工坊</title>
+        <link rel="icon" href="./mark.svg" />
+        <link rel="stylesheet" href="./studio.css" />
+    </head>
+    <body>
+        <header>
+            <div class="brand"><img src="./mark.svg" width="34" height="34" alt="" />Cocos Text Studio</div>
+            <div class="spacer"></div>
+            <button id="open" class="quiet" data-icon="folder" aria-label="导入 JSON 配置">
+                <span>导入配置</span>
+            </button>
+            <input hidden id="jsonFile" type="file" accept=".json,application/json" />
+            <a class="btn quiet" href="./CurvedSingleText.zip" download data-icon="box" aria-label="下载组件包"
+                ><span>下载组件</span></a
+            >
+            <div class="export">
+                <button
+                    id="export"
+                    data-icon="download"
+                    class="primary"
+                    aria-expanded="false"
+                    aria-controls="menu"
+                >
+                    导出<i data-icon="down"></i>
+                </button>
+                <div id="menu" hidden>
+                    <button data-save="png" data-icon="image">透明图像<small>PNG</small></button>
+                    <button data-save="json" data-icon="file">标题配置<small>JSON</small></button>
+                    <button data-save="ts" data-icon="code">参数代码<small>TS</small></button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <aside class="library">
+                <h2>样式预设</h2>
+                <div id="templates"></div>
+                <div class="foot">
+                    <span>本地编辑</span><span class="dot">·</span
+                    ><a href="./LICENSE.txt" target="_blank" rel="noopener">MIT</a>
+                </div>
+            </aside>
+            <section class="workspace">
+                <div class="tools">
+                    <button id="engine" class="quiet" data-icon="cube">Cocos 预览</button>
+                    <span class="spacer"></span>
+                    <button
+                        id="flat"
+                        class="quiet"
+                        data-icon="flat"
+                        aria-pressed="false"
+                        title="临时切换为水平排版"
+                    >
+                        水平对照
+                    </button>
+                    <button id="guide" class="quiet" data-icon="guide" aria-pressed="false">辅助线</button>
+                    <span class="separator"></span>
+                    <button
+                        id="expand"
+                        class="quiet icon"
+                        data-icon="expand"
+                        aria-pressed="false"
+                        title="放大舞台"
+                        aria-label="放大舞台"
+                    ></button>
+                </div>
+                <div class="desk">
+                    <div class="stagewrap">
+                        <div class="caption"><span>画布</span><span>960 × 540</span></div>
+                        <div class="stage">
+                            <div id="scenery"></div>
+                            <canvas
+                                id="art"
+                                width="1920"
+                                height="1080"
+                                aria-label="标题预览，点击单字可编辑"
+                            ></canvas>
+                        </div>
+                        <div class="backgrounds">
+                            <span>背景</span>
+                            <div id="scenes"></div>
+                            <button
+                                id="upload"
+                                class="icon"
+                                data-icon="image"
+                                title="加载本地背景"
+                                aria-label="加载本地背景"
+                            ></button>
+                            <input hidden id="picture" type="file" accept="image/png,image/jpeg,image/webp" />
+                            <span class="spacer"></span>
+                            <output id="dimensions"></output>
+                        </div>
+                    </div>
+                </div>
+                <div class="player">
+                    <button
+                        data-icon="play"
+                        id="play"
+                        class="icon"
+                        aria-label="播放或暂停"
+                        title="播放或暂停 · 空格"
+                    ></button>
+                    <div class="scrub">
+                        <input type="range" min="0" max="1000" value="1000" id="time" aria-label="动画进度" />
+                    </div>
+                    <output id="clock"></output>
+                    <button
+                        data-icon="loop"
+                        id="loop"
+                        class="icon quiet"
+                        title="循环播放"
+                        aria-label="循环播放"
+                        aria-pressed="false"
+                    ></button>
+                </div>
+            </section>
+            <aside class="settings">
+                <div class="row">
+                    <h2>标题设置</h2>
+                    <button class="quiet" id="reset" data-icon="reset">重置</button>
+                </div>
+                <label for="text">文字内容</label>
+                <input type="text" id="text" spellcheck="false" maxlength="160" placeholder="输入单行标题" />
+                <label for="family">字体</label>
+                <div class="row family">
+                    <select id="family" aria-label="字体"></select>
+                    <button
+                        id="loadFont"
+                        class="icon"
+                        data-icon="upload"
+                        title="加载本地字体"
+                        aria-label="加载本地字体"
+                    ></button>
+                    <input hidden id="fontFile" type="file" accept=".woff,.woff2,.otf,.ttf" />
+                </div>
+                <nav id="tabs">
+                    <button data-panel="layout" aria-pressed="true">排版</button>
+                    <button data-panel="paint">样式</button>
+                    <button data-panel="letters">单字</button>
+                    <button data-panel="motion">动画</button>
+                </nav>
+                <section id="layout">
+                    <div id="typeControls"></div>
+                    <div class="rule"></div>
+                    <div class="row">
+                        <h3>弧形设置</h3>
+                        <button id="invert" class="quiet" data-icon="flip">翻转</button>
+                    </div>
+                    <div class="seg" id="mode">
+                        <button data-mode="angle">角度</button><button data-mode="radius">半径</button>
+                    </div>
+                    <div id="curveControls"></div>
+                    <details>
+                        <summary>尺寸限制</summary>
+                        <div id="limits"></div>
+                    </details>
+                </section>
+                <section id="paint" hidden>
+                    <h3>配色</h3>
+                    <div id="swatches"></div>
+                    <div id="colors"></div>
+                    <div class="rule"></div>
+                    <div id="edgeControls"></div>
+                </section>
+                <section id="letters" hidden>
+                    <div class="row">
+                        <h3>选中字符</h3>
+                        <button class="quiet" data-icon="reset" id="undoLetter">还原</button>
+                    </div>
+                    <div id="glyphs"></div>
+                    <div id="letterProps">
+                        <label class="color">单字乘色<input type="color" id="tint" value="#ffffff" /></label>
+                        <div id="glyphControls"></div>
+                    </div>
+                    <p>点击画布中的文字选中，拖动可调整位置。</p>
+                </section>
+                <section id="motion" hidden>
+                    <label for="animation">入场方式</label
+                    ><select id="animation"></select>
+                    <div id="timing"></div>
+                    <button id="replay" data-icon="play">重播动画</button>
+                    <p>空格键播放或暂停。拖动底部进度条逐帧查看。</p>
+                </section>
+            </aside>
+        </main>
+        <dialog id="viewer">
+            <div class="row">
+                <h2>Cocos Creator 3.8.8</h2>
+                <button class="quiet icon" id="close" data-icon="close" aria-label="关闭"></button>
+            </div>
+            <div id="game"></div>
+            <div class="row">
+                <output id="stats"></output><button id="replayEngine" data-icon="play">重播动画</button>
+            </div>
+        </dialog>
+        <div role="status" id="notice" hidden></div>
+        <script type="module" src="./studio.js"></script>
+    </body>
+</html>
