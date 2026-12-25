@@ -1,7 +1,7 @@
 {
   "config": {
     "text": "完美通关！",
-    "family": "system-ui, sans-serif",
+    "family": "\"Titan One\", TitleHan, system-ui, sans-serif",
     "motion": "pop",
     "fontSize": 140,
     "spacing": 5,
@@ -10,7 +10,7 @@
     "maxWidth": 760,
     "maxHeight": 340,
     "tilt": 0.55,
-    "weight": 700,
+    "weight": 400,
     "outline": 0.064,
     "depth": 0.082,
     "duration": 0.24,

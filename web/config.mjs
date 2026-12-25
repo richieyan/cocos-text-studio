@@ -1,7 +1,7 @@
 export const families = [
-    ['Titan One', '"Titan One", system-ui, sans-serif', 400],
-    ['Fredoka Bold', 'Fredoka, system-ui, sans-serif', 700],
-    ['Fredoka Medium', 'Fredoka, system-ui, sans-serif', 500],
+    ['Titan One + 资源圆体 900', '"Titan One", TitleHan, system-ui, sans-serif', 400],
+    ['Fredoka Bold', 'Fredoka, TitleHan, system-ui, sans-serif', 700],
+    ['Fredoka Medium', 'Fredoka, TitleHan, system-ui, sans-serif', 500],
     ['系统粗体', 'system-ui, sans-serif', 700],
 ];
 export const palette = [

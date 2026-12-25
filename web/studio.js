@@ -593,6 +593,12 @@ function engine() {
                 win.document.fonts.add(await face.load());
             }
             if (!iframe.isConnected) return;
+            if (c.family.includes('TitleHan')) {
+                const src = 'url("' + new URL('./fonts/rounded-heavy.woff2', location.href) + '")';
+                const han = new win.FontFace('TitleHan', src, { weight: '900' });
+                win.document.fonts.add(await han.load());
+                if (!iframe.isConnected) return;
+            }
             component.configure(c);
             for (const [i, edit] of Object.entries(item.glyphs)) component.setGlyph(+i, edit);
             component.play();
@@ -609,7 +615,7 @@ function engine() {
 async function start() {
     for (const el of document.querySelectorAll('[data-icon]')) el.prepend(icon(el.dataset.icon));
     await Promise.all(
-        ['400 100px "Titan One"', '700 100px Fredoka', '500 100px Fredoka'].map((font) =>
+        ['400 100px "Titan One"', '700 100px Fredoka', '500 100px Fredoka', '900 100px TitleHan'].map((font) =>
             document.fonts.load(font)
         )
     );

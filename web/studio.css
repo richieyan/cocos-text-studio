@@ -10,6 +10,12 @@
     src: url(./fonts/fredoka.ttf) format('truetype');
     font-display: swap;
 }
+@font-face {
+    font-family: TitleHan;
+    font-weight: 900;
+    src: url(./fonts/rounded-heavy.woff2) format('woff2');
+    font-display: swap;
+}
 :root {
     color-scheme: dark;
     --base: #131419;
