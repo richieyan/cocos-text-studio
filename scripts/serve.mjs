@@ -18,6 +18,9 @@ const mime = {
     '.zip': 'application/zip',
     '.wasm': 'application/wasm',
     '.json': 'application/json',
+    '.woff2': 'font/woff2',
+    '.tgz': 'application/gzip',
+    '.md': 'text/plain; charset=utf-8',
     '.txt': 'text/plain',
 };
 createServer(async (req, res) => {

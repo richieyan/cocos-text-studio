@@ -19,6 +19,9 @@
             <a class="btn quiet" href="./CurvedSingleText.zip" download data-icon="box" aria-label="下载组件包"
                 ><span>下载组件</span></a
             >
+            <button id="ai" data-icon="spark" aria-haspopup="dialog" aria-controls="aiDialog" aria-label="AI 接入">
+                <span>AI 接入</span><span class="aiShort" aria-hidden="true">AI</span>
+            </button>
             <div class="export">
                 <button
                     id="export"
@@ -188,6 +191,45 @@
                 </section>
             </aside>
         </main>
+        <dialog id="aiDialog" aria-labelledby="aiHeading">
+            <div class="row">
+                <h2 id="aiHeading" data-icon="spark">AI 接入</h2>
+                <button class="quiet icon" id="closeAI" data-icon="close" aria-label="关闭"></button>
+            </div>
+            <div class="aiDesign">
+                <canvas id="aiPreview" width="640" height="360" aria-hidden="true"></canvas>
+                <div>
+                    <h3>将当前设计交给 AI</h3>
+                    <p>把提示词和完整 JSON 粘贴到编程助手中，生成透明 PNG 或接入 Cocos 动画。</p>
+                </div>
+            </div>
+            <div class="aiActions">
+                <button class="primary" id="copyDesign" data-icon="copy" autofocus>复制给 AI</button>
+                <button id="copyLink" data-icon="link">复制设计链接</button>
+                <button class="quiet" id="copyPrompt">仅复制通用提示词</button>
+            </div>
+            <p>提示词和链接包含标题文字与参数。字体文件和背景图片不会随设计分享。</p>
+            <div class="rule"></div>
+            <div class="row">
+                <h3>接入项目</h3>
+                <div class="aiLinks">
+                    <a href="./SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+                    <a href="./AI.md" target="_blank" rel="noopener">开发文档 ↗</a>
+                </div>
+            </div>
+            <div id="aiModes" class="seg">
+                <button data-ai="skill" aria-pressed="true">Skill</button>
+                <button data-ai="cli" aria-pressed="false">CLI</button>
+                <button data-ai="mcp" aria-pressed="false">MCP</button>
+            </div>
+            <p id="aiHint"></p>
+            <div class="aiSnippet">
+                <pre id="aiCode" tabindex="0"></pre>
+                <button id="copyCommand" class="icon" data-icon="copy" title="复制" aria-label="复制"></button>
+            </div>
+            <output id="aiStatus" role="status"></output>
+            <textarea id="aiManual" hidden readonly spellcheck="false" aria-label="手动复制"></textarea>
+        </dialog>
         <dialog id="viewer">
             <div class="row">
                 <h2>Cocos Creator 3.8.8</h2>

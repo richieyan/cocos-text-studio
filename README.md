@@ -6,6 +6,16 @@ A visual editor for single-line game titles. Design a curved headline in the bro
 
 ![Cocos Text Studio 编辑器界面](docs/studio.png)
 
+## AI 接入
+
+在[在线编辑器](https://tools.noshgames.com/cocos-text-studio/)选择「AI 接入」，复制当前标题的完整配置与提示词，或生成可继续编辑的设计链接。链接只在页面首次载入时导入独立预设。链接里的文字可被接收者读取，不含字体文件和背景图。
+
+```sh
+npx -y https://tools.noshgames.com/cocos-text-studio/cocos-text-studio-1.0.0.tgz render --preset victory-gold --text "完美通关！" --output title.png
+```
+
+[CLI 与 MCP 接入指南](docs/AI.md) · [项目级 Skill](skills/cocos-text-studio/SKILL.md) · [预设数据](https://tools.noshgames.com/cocos-text-studio/presets.json)
+
 ## 从这里开始
 
 | 你想做什么 | 入口 |
@@ -49,7 +59,7 @@ npm run preview
 1. 选一个预设。设置文案、字体、字距、弧度或半径，调节跟随切线的比例。正角度向上拱，零角度水平。最大宽高为零时取消对应限制。
 2. 在「样式」中编辑渐变、描边和立体底边。点击画面里的字并拖动，可在「单字」中细调位置、旋转、缩放、透明度和乘色。
 3. 「动画」提供四种入场方式。点击播放或用空格键暂停，拖动时间轴检查任意进度。开启「水平对照」时，导出也采用水平布局。
-4. 上传本地字体或预览背景。文件在当前页面处理，刷新后需要重新加载。两个内置字体主要覆盖拉丁字符，中文默认回退到系统字体。字体、背景图片和播放进度不写入标题配置。
+4. 上传本地字体或预览背景。文件在当前页面处理，刷新后需要重新加载。内置 Titan One、Fredoka 与资源圆体特粗中文子集。未覆盖的字形可能使用系统字体。字体、背景图片和播放进度不写入标题配置。
 
 | 输出 | 用法 |
 | --- | --- |

@@ -268,6 +268,7 @@ aside {
 #templates canvas {
     display: block;
     width: 100%;
+    object-fit: cover;
     aspect-ratio: 2.14;
     border-radius: 9px;
     background-size: cover;
@@ -283,6 +284,9 @@ aside {
 }
 #templates span {
     display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 20px;
     font-size: 12px;
     font-weight: 500;
     margin-top: 9px;
@@ -784,7 +788,7 @@ iframe {
     }
     .library {
         width: 100%;
-        padding: 12px var(--pad);
+        padding: 0;
         border: 0;
     }
     .library h2,
@@ -792,14 +796,29 @@ iframe {
         display: none;
     }
     #templates {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        grid-auto-columns: clamp(100px, 29vw, 146px);
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--pad);
+        padding: 12px var(--pad) 8px;
         gap: 12px;
         margin: 0;
+        scrollbar-width: thin;
+        scrollbar-color: #474754 transparent;
+    }
+    #templates button {
+        scroll-snap-align: start;
     }
     #templates canvas {
-        aspect-ratio: 2.55;
+        aspect-ratio: 2.14;
     }
-    #templates span,
+    #templates span {
+        padding-right: 0;
+        font-size: 11px;
+        margin-top: 6px;
+    }
     #templates svg {
         display: none !important;
     }
@@ -895,5 +914,185 @@ iframe {
     }
     .separator {
         margin: 0;
+    }
+}
+
+#ai {
+    color: var(--accent);
+    border-color: #b89aff54;
+    background: #b89aff12;
+}
+#ai:hover {
+    background: #b89aff25;
+    border-color: var(--purple);
+}
+.aiShort {
+    display: none;
+}
+#aiDialog {
+    width: min(550px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: 15px 22px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #474754 transparent;
+}
+#aiDialog p {
+    margin-top: 7px;
+    line-height: 1.55;
+    color: #b6b7c8;
+}
+#aiHeading,
+.aiDesign,
+.aiActions,
+.aiLinks {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#aiHeading svg,
+.aiLinks a,
+#aiStatus {
+    color: var(--accent);
+}
+.aiDesign {
+    margin: 15px 0;
+    gap: 16px;
+}
+#aiPreview {
+    flex: 0 0 auto;
+    width: 29%;
+    border-radius: 9px;
+    background: repeating-conic-gradient(#2b2c36 0 25%, #353640 0 50%) 0 0 / 16px 16px;
+}
+.aiActions {
+    flex-wrap: wrap;
+}
+.aiActions button {
+    flex: 1;
+    padding: 0 8px;
+    margin: 0;
+}
+.aiActions .primary > svg {
+    display: block;
+}
+.aiLinks {
+    gap: 15px;
+    font-size: 12px;
+}
+.aiLinks a:hover {
+    text-decoration: underline;
+}
+#aiModes {
+    margin-bottom: 10px;
+}
+.aiSnippet {
+    display: flex;
+    gap: 5px;
+    align-items: flex-start;
+    background: #15161d;
+    border: 1px solid #383943;
+    border-radius: 8px;
+    padding: 6px;
+    margin-top: 10px;
+}
+#aiCode,
+#aiManual {
+    font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    color: #dfd4fc;
+    padding: 5px;
+    overflow-wrap: anywhere;
+    margin: 0;
+    white-space: pre-wrap;
+}
+#aiCode {
+    flex: 1;
+    min-width: 0;
+    max-height: 180px;
+    overflow-y: auto;
+}
+#aiCode:focus-visible,
+#aiManual:focus-visible {
+    outline: 2px solid var(--purple);
+    border-radius: 4px;
+}
+#aiStatus {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    min-height: 18px;
+}
+#aiManual {
+    margin-top: 8px;
+    width: 100%;
+    height: 130px;
+    resize: vertical;
+    background: var(--base);
+}
+@media (max-width: 790px) {
+    header .quiet span {
+        display: none;
+    }
+    header .quiet {
+        padding: 0 8px;
+    }
+}
+@media (max-width: 560px) {
+    #ai {
+        padding: 0 8px;
+        margin-left: 3px;
+        height: 33px;
+        font-weight: 680;
+    }
+    #ai > svg,
+    #ai span:first-of-type {
+        display: none;
+    }
+    .aiShort {
+        display: inline;
+    }
+    #aiDialog {
+        padding: 10px 14px;
+    }
+    .aiDesign {
+        gap: 12px;
+        margin: 10px 0 14px;
+    }
+    .aiActions button {
+        font-size: 12px;
+        gap: 5px;
+    }
+    .aiActions #copyPrompt {
+        flex-basis: 100%;
+        height: 28px;
+    }
+}
+@media (max-width: 440px) {
+    .brand img {
+        display: none;
+    }
+    .brand {
+        font-size: 14px;
+    }
+}
+@media (max-width: 360px) {
+    .brand {
+        font-size: 12px;
+    }
+    header .quiet {
+        padding: 0 4px;
+    }
+    #ai {
+        padding: 0 5px;
+    }
+    .aiLinks {
+        gap: 8px;
+    }
+    .aiActions button {
+        padding: 0 5px;
+    }
+    .aiActions .primary > svg,
+    .aiActions svg {
+        display: none;
     }
 }

@@ -5,11 +5,11 @@ import {
     colorKeys, edits, names, palette, preset, ranges, readPreset, serialize,
 } from '../web/config.mjs';
 
-test('the four built-in looks have independent settings, palettes and motion', () => {
+test('the four original looks have independent settings, palettes and motion', () => {
     const expected = [
         ['LEVEL UP!', 'pop'], ['Perfect!', 'wave'], ['COMBO!', 'together'], ['VICTORY', 'type'],
     ];
-    assert.equal(names.length, expected.length);
+    assert.equal(names.length, 8);
     for (const [i, [text, motion]] of expected.entries()) {
         const data = preset(i);
         assert.equal(data.config.text, text);

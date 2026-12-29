@@ -39,9 +39,16 @@ def smoke(page, out):
         page.click('#close')
         return value
 
-    assert page.locator('#templates button').count() == 4
+    assert page.locator('#templates button').count() == 8
+    page.click('#ai')
+    page.wait_for_selector('#aiDialog[open]')
+    for tab in ['cli', 'mcp', 'skill']:
+        page.click(f'[data-ai="{tab}"]')
+        assert 'cocos-text-studio' in page.locator('#aiCode').inner_text()
+    page.keyboard.press('Escape')
+    assert not page.is_visible('#aiDialog')
     with page.expect_download() as result:
-        page.click('a[download]')
+        page.click('a[download][href$="CurvedSingleText.zip"]')
     with ZipFile(result.value.path()) as z:
         assert len(z.namelist()) == 5
         for name in ['CurvedSingleText.ts', 'GlyphAtlas.ts', 'ArcLayout.ts']:

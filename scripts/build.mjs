@@ -1,3 +1,4 @@
+import { distribute } from './distribute.mjs';
 import { build } from 'esbuild';
 import { zipSync } from 'fflate';
 import { existsSync } from 'node:fs';
@@ -33,4 +34,5 @@ if (creator) {
     await cp('example/build/web-mobile', 'dist/creator', { recursive: true });
     await cp('notices', 'dist/notices', { recursive: true });
 }
+await distribute();
 console.log('Built dist/ ' + (creator ? 'with Cocos Creator preview' : 'with Canvas preview'));

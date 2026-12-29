@@ -19,6 +19,9 @@ const shapes = {
     loop: 'M16 2L20 6L16 10M20 6H7A4 4 0 0 0 3 10V12M8 22L4 18L8 14M4 18H17A4 4 0 0 0 21 14V12',
     close: 'M6 6L18 18M6 18L18 6',
     check: 'M5 12L10 17L19 7',
+    spark: 'M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3ZM19 2V8M16 5H22',
+    copy: 'M9 9H21V21H9ZM5 15H3V3H15V5',
+    link: 'M10 14L14 10M8 12L5 15A3.5 3.5 0 0 0 10 20L14 16M16 12L19 9A3.5 3.5 0 0 0 14 4L10 8',
 };
 export function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

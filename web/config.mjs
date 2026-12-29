@@ -14,26 +14,47 @@ export const palette = [
 ];
 export const colorKeys = ['topColor', 'bottomColor', 'outlineColor', 'shadowColor'];
 export const colors = (i) => Object.fromEntries(colorKeys.map((key, k) => [key, palette[i][k]]));
-export const names = ['星夜升级', '蜜桃派对', '海岛连击', '暮光胜利'];
+// Stable IDs are shared by the CLI, MCP and the online preset gallery.
+const looks = [
+    // id, label, English label, background, palette, text, angle, motion, overrides
+    ['level-up', '星夜升级', 'Starlight', 0, 0, 'LEVEL UP!', 38, 'pop'],
+    ['peach-party', '蜜桃派对', 'Peach party', 1, 1, 'Perfect!', 26, 'wave'],
+    ['island-combo', '海岛连击', 'Island combo', 2, 2, 'COMBO!', 18, 'together'],
+    ['twilight-win', '暮光胜利', 'Twilight win', 3, 3, 'VICTORY', 32, 'type'],
+    ['victory-gold', '金色通关', 'Golden victory', 3, 0, '完美通关！', 20, 'pop',
+        { fontSize: 140, tilt: 0.52, spacing: 6, duration: 0.3, stagger: 0.04, depth: 0.095 }],
+    ['bonus-lime', '青柠奖励', 'Lime bonus', 0, 4, 'BONUS +50', 12, 'wave',
+        { spacing: 1, tilt: 0.48, duration: 0.32, stagger: 0.035, outline: 0.075 }],
+    ['hot-streak', '烈焰连胜', 'Hot streak', 2, 5, '连胜 ×5', -12, 'together',
+        { spacing: 7, tilt: 0.65, duration: 0.32, depth: 0.11, topColor: '#fffaa6', bottomColor: '#ff7936' }],
+    ['game-over', '冰霜终局', 'Frost finish', 0, 2, 'GAME OVER', 0, 'type',
+        { spacing: 8, tilt: 0, duration: 0.26, stagger: 0.055, depth: 0.055, bottomColor: '#a9baff', outlineColor: '#37397f' }],
+];
+export const ids = looks.map(row => row[0]);
+export const names = looks.map(row => row[1]);
+export const englishNames = looks.map(row => row[2]);
+export const backgrounds = looks.map(row => row[3]);
 export function preset(i) {
+    const [, , , , color, text, angle, motion, overrides] = looks[i];
     return {
         config: {
-            text: ['LEVEL UP!', 'Perfect!', 'COMBO!', 'VICTORY'][i],
+            text,
             family: families[0][1],
             weight: families[0][2],
             fontSize: 158,
             spacing: 4,
-            angle: [38, 26, 18, 32][i],
+            angle,
             radius: 0,
             tilt: 0.88,
             maxWidth: 760,
             maxHeight: 340,
-            ...colors(i),
+            ...colors(color),
             outline: 0.064,
             depth: 0.082,
-            motion: ['pop', 'wave', 'together', 'type'][i],
+            motion,
             duration: 0.46,
             stagger: 0.065,
+            ...overrides,
         },
         glyphs: {},
     };

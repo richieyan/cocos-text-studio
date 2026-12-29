@@ -15,4 +15,4 @@ The two TrueType fonts are unmodified copies from [Google Fonts at ba5b6e5](http
 2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8  fredoka.ttf
 ```
 
-Both fonts cover Latin characters. Use a system fallback or load a local CJK font to preview Chinese text.
+Titan One and Fredoka cover Latin characters. TitleHan uses the rounded-heavy.woff2 subset for Chinese. Load a local font for missing glyphs.

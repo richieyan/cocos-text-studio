@@ -7,6 +7,9 @@ import {
     neutral,
     families,
     names,
+    ids,
+    englishNames,
+    backgrounds,
     palette,
     colors,
     colorKeys,
@@ -16,11 +19,15 @@ import {
 } from './config.mjs';
 import { landscape, skies } from './landscapes';
 import { icon } from './icons';
+import { connectAI } from './ai.js';
+import { parseLink } from './share.mjs';
 
 const $ = (id) => document.getElementById(id);
 const art = $('art'),
     title = new CanvasTitle();
 const items = names.map((_, i) => preset(i));
+const sharedSlot = items.length;
+let shared;
 const pictures = skies.map((_, i) => landscape(i));
 const fontFiles = new Map();
 const refreshControls = [];
@@ -158,7 +165,7 @@ function switchPreset(i) {
     mode = item.config.radius ? 'radius' : 'angle';
     flat = false;
     mark('templates', 'slot', slot);
-    scene(slot);
+    scene(backgrounds[slot] ?? 0);
     change();
     letters();
     sync();
@@ -255,19 +262,26 @@ function controls() {
         };
     });
     const thumb = new CanvasTitle();
-    names.forEach((name, i) => {
+    function template(name, english, i) {
         const b = button('templates', 'slot', i, name);
+        b.dataset.en = english;
+        if (ids[i]) b.dataset.preset = ids[i];
         const canvas = document.createElement('canvas');
         canvas.width = 640;
-        canvas.height = 300;
-        canvas.style.backgroundImage = 'url(' + pictures[i] + ')';
-        thumb.update(items[i].config, {});
+        canvas.height = 360;
+        canvas.style.backgroundImage = 'url(' + pictures[backgrounds[i] ?? 0] + ')';
+        thumb.update(items[i].config, items[i].glyphs);
         thumb.render(canvas);
         const label = document.createElement('span');
         label.textContent = name;
+        label.dataset.en = english;
         b.append(canvas, label, icon('check'));
         b.onclick = () => switchPreset(i);
-        const bg = button('scenes', 'scene', i, skies[i]);
+    }
+    if (shared) template('链接设计', 'Shared design', sharedSlot);
+    names.forEach((name, i) => template(name, englishNames[i], i));
+    skies.forEach((sky, i) => {
+        const bg = button('scenes', 'scene', i, sky);
         bg.style.backgroundImage = 'url(' + pictures[i] + ')';
         bg.onclick = () => scene(i);
     });
@@ -319,19 +333,21 @@ function fontOption(name, family, weight) {
     $('family').add(new Option(name, index));
     return index;
 }
+function loadDesign(data, target) {
+    if (clusters(data.config.text).length > 80) throw Error('最多支持 80 个字素');
+    // Validate the atlas before replacing any control or adding a shared slot.
+    new CanvasTitle().update(data.config, data.glyphs);
+    const { family, weight } = data.config;
+    const known = families.some((f) => f[1] === family && f[2] === weight);
+    if (!known) fontOption(family.split(',')[0] + ' · 外部字体', family, weight);
+    items[target] = data;
+    message(known ? '已导入标题配置' : '已导入配置，请确认外部字体已加载');
+}
 function files() {
     families.forEach(([label], i) => $('family').add(new Option(label, i)));
     listenFile('open', 'jsonFile', 1, async (file) => {
-        const data = readPreset(JSON.parse(await file.text()));
-        if (clusters(data.config.text).length > 80) throw Error('最多支持 80 个字素');
-        // Check atlas limits before replacing even a single control.
-        new CanvasTitle().update(data.config, data.glyphs);
-        const { family, weight } = data.config;
-        const known = families.some((f) => f[1] === family && f[2] === weight);
-        if (!known) fontOption(family.split(',')[0] + ' · 外部字体', family, weight);
-        items[slot] = data;
+        loadDesign(readPreset(JSON.parse(await file.text())), slot);
         switchPreset(slot);
-        message(known ? '已导入标题配置' : '已导入配置，请确认外部字体已加载');
     });
     listenFile('upload', 'picture', 12, async (file) => {
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw Error('请选择 PNG、JPG 或 WebP');
@@ -518,7 +534,7 @@ function wire() {
         change();
     };
     $('reset').onclick = () => {
-        items[slot] = preset(slot);
+        items[slot] = slot === sharedSlot ? readPreset(shared) : preset(slot);
         switchPreset(slot);
     };
     $('time').oninput = (e) => {
@@ -541,7 +557,7 @@ function wire() {
         $('expand').setAttribute('aria-label', $('expand').title);
     };
     window.addEventListener('keydown', (e) => {
-        if ($('viewer').open) return;
+        if ($('viewer').open || $('aiDialog').open) return;
         if (e.key === 'Escape') {
             if (!$('menu').hidden) $('export').click();
             else if (document.body.classList.contains('focus')) $('expand').click();
@@ -619,11 +635,25 @@ async function start() {
             document.fonts.load(font)
         )
     );
-    controls();
     files();
+    // A fragment opens in its own slot. Never replace edits on hash changes.
+    if (location.hash.startsWith('#config=')) {
+        try {
+            const data = parseLink(location.href);
+            loadDesign(readPreset(data), sharedSlot);
+            shared = data;
+        } catch {
+            message('设计链接无效，请检查链接是否完整');
+        }
+    }
+    window.addEventListener('hashchange', () => {
+        if (location.hash.startsWith('#config=')) message('请在新标签页中打开链接，当前设计已保留');
+    });
+    controls();
     wire();
     engine();
-    switchPreset(0);
+    switchPreset(shared ? sharedSlot : 0);
+    connectAI(output, pause);
     document.body.dataset.ready = 'ok';
 }
 start().catch((error) => {
